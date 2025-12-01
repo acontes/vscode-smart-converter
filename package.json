@@ -1,0 +1,120 @@
+{
+  "name": "vscode-convertor",
+  "displayName": "VS Code Smart Converter",
+  "description": "Convert and decode various formats (Base64, JWT, X509, etc.) with smart detection.",
+  "license": "GPL-2.0",
+  "version": "0.0.1",
+  "publisher": "antigravity",
+  "author": {
+    "name": "Arnaud Contes",
+    "email": "arnaud.contes@gmail.com"
+  },
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/antigravity/vscode-convertor"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Formatters",
+    "Utilities",
+    "Other"
+  ],
+  "keywords": [
+    "converter",
+    "base64",
+    "json",
+    "xml",
+    "yaml",
+    "jwt",
+    "encoder",
+    "decoder",
+    "smart"
+  ],
+  "activationEvents": [
+    "onView:vscode-convertor-sidebar"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "vscode-convertor-container",
+          "title": "Smart Convert",
+          "icon": "$(symbol-misc)"
+        }
+      ]
+    },
+    "views": {
+      "vscode-convertor-container": [
+        {
+          "type": "webview",
+          "id": "vscode-convertor-sidebar",
+          "name": "Converters"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "vscode-convertor.smartConvert",
+        "title": "Smart Convert Selection"
+      },
+      {
+        "command": "vscode-convertor.convertSelection",
+        "title": "Convert Selection..."
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "vscode-convertor.smartConvert",
+          "group": "modification"
+        },
+        {
+          "command": "vscode-convertor.convertSelection",
+          "group": "modification"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . -outDir out",
+    "watch-tests": "tsc -p . -outDir out -w",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/js-yaml": "^4.0.9",
+    "@types/mocha": "^10.0.1",
+    "@types/node": "20.2.5",
+    "@types/node-forge": "^1.3.1",
+    "@types/vscode": "^1.80.0",
+    "@types/xml2js": "^0.4.14",
+    "@typescript-eslint/eslint-plugin": "^5.59.8",
+    "@typescript-eslint/parser": "^5.59.8",
+    "@vscode/test-electron": "^2.3.2",
+    "buffer": "^6.0.3",
+    "crypto-browserify": "^3.12.0",
+    "eslint": "^8.41.0",
+    "glob": "^8.1.0",
+    "mocha": "^10.2.0",
+    "stream-browserify": "^3.0.0",
+    "ts-loader": "^9.4.3",
+    "typescript": "^5.1.3",
+    "webpack": "^5.85.0",
+    "webpack-cli": "^5.1.1"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.1",
+    "node-forge": "^1.3.1",
+    "xml2js": "^0.6.2"
+  }
+}
